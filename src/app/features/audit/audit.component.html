@@ -1,0 +1,44 @@
+<h1>Auditoría</h1>
+<p class="hint">Quién hizo qué, cuándo y desde dónde. Datos del tópico <code>audit.timeline</code>.</p>
+
+<form [formGroup]="filters" class="filters">
+  <label>Pedido <input type="number" formControlName="orderId" min="1" /></label>
+  <label>Usuario <input type="text" formControlName="actor" /></label>
+  <label>
+    Tipo de evento
+    <select formControlName="action">
+      <option value="">Todos</option>
+      @for (action of actions; track action) {
+        <option [value]="action">{{ action }}</option>
+      }
+    </select>
+  </label>
+  <label>Desde <input type="datetime-local" formControlName="from" /></label>
+  <label>Hasta <input type="datetime-local" formControlName="to" /></label>
+  <button type="button" (click)="clear()">Limpiar</button>
+</form>
+
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+
+<table>
+  <thead>
+    <tr><th>Cuándo</th><th>Evento</th><th>Pedido</th><th>Cambio</th><th>Quién</th><th>Desde</th><th>Part./Offset</th></tr>
+  </thead>
+  <tbody>
+    @for (record of records(); track record.eventId) {
+      <tr>
+        <td>{{ record.occurredAt | date: 'dd/MM HH:mm:ss' }}</td>
+        <td>{{ record.action }}</td>
+        <td>#{{ record.entityId }}</td>
+        <td>{{ record.previousStatus ?? '—' }} → {{ record.newStatus }}</td>
+        <td [title]="record.actorRoles">{{ record.actor }}</td>
+        <td>{{ record.source }}</td>
+        <td>{{ record.partition }} / {{ record.offset }}</td>
+      </tr>
+    } @empty {
+      <tr><td colspan="7">No hay eventos con esos filtros.</td></tr>
+    }
+  </tbody>
+</table>
