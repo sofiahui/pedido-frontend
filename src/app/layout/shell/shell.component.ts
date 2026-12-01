@@ -21,6 +21,14 @@ export class ShellComponent {
     return this.authService.hasRole('Admin', 'Operador');
   }
 
+  get canSeeReports(): boolean {
+    return this.authService.hasRole('Admin');
+  }
+
+  get canSeeAudit(): boolean {
+    return this.authService.hasRole('Admin', 'Auditor');
+  }
+
   logout(): void {
     this.authService.logout();
   }

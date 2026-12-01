@@ -37,6 +37,18 @@ export const routes: Routes = [
         canActivate: [roleGuard],
         data: { roles: ['Admin', 'Operador'] },
       },
+      {
+        path: 'reports',
+        loadComponent: () => import('./features/reports/reports.component').then((m) => m.ReportsComponent),
+        canActivate: [roleGuard],
+        data: { roles: ['Admin'] },
+      },
+      {
+        path: 'audit',
+        loadComponent: () => import('./features/audit/audit.component').then((m) => m.AuditComponent),
+        canActivate: [roleGuard],
+        data: { roles: ['Admin', 'Auditor'] },
+      },
     ],
   },
   { path: '**', redirectTo: 'dashboard' },

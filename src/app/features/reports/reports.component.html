@@ -1,0 +1,60 @@
+<h1>Reportes en tiempo real</h1>
+<p class="hint">Datos del tópico <code>orders.events</code>. Se actualiza solo cada 3 segundos.</p>
+
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+
+@if (report(); as data) {
+  <div class="cards">
+    <div class="card"><span>Pedidos</span><strong>{{ data.totalOrders }}</strong></div>
+    <div class="card"><span>Ventas aceptadas</span><strong>${{ data.totalSales | number: '1.0-0' }}</strong></div>
+    <div class="card">
+      <span>Lead time promedio</span>
+      <strong>{{ data.averageLeadTimeMinutes === null ? '—' : (data.averageLeadTimeMinutes | number: '1.0-1') + ' min' }}</strong>
+    </div>
+    <div class="card"><span>Eventos procesados</span><strong>{{ data.totalEvents }}</strong></div>
+  </div>
+
+  <section>
+    <h2>Estados activos</h2>
+    <div class="cards">
+      @for (state of data.activeStatuses | keyvalue: keepOrder; track state.key) {
+        <div class="card"><span>{{ state.key }}</span><strong>{{ state.value }}</strong></div>
+      }
+    </div>
+  </section>
+
+  <section>
+    <h2>Ventas por hora</h2>
+    <table>
+      <thead><tr><th>Hora</th><th>Pedidos</th><th>Monto</th></tr></thead>
+      <tbody>
+        @for (row of data.salesPerHour; track row.hour) {
+          <tr><td>{{ row.hour | date: 'dd/MM HH:00' }}</td><td>{{ row.orders }}</td><td>${{ row.amount | number: '1.0-0' }}</td></tr>
+        } @empty {
+          <tr><td colspan="3">Todavía no hay pedidos aceptados.</td></tr>
+        }
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Últimos eventos recibidos</h2>
+    <table>
+      <thead><tr><th>Evento</th><th>Pedido</th><th>Estado</th><th>Hora</th><th>Partición</th><th>Offset</th></tr></thead>
+      <tbody>
+        @for (event of data.recentEvents; track $index) {
+          <tr>
+            <td>{{ event.eventType }}</td><td>#{{ event.orderId }}</td><td>{{ event.status }}</td>
+            <td>{{ event.occurredAt | date: 'HH:mm:ss' }}</td><td>{{ event.partition }}</td><td>{{ event.offset }}</td>
+          </tr>
+        } @empty {
+          <tr><td colspan="6">Sin eventos todavía. Crea o cambia el estado de un pedido.</td></tr>
+        }
+      </tbody>
+    </table>
+  </section>
+} @else if (!error()) {
+  <p class="hint">Cargando…</p>
+}

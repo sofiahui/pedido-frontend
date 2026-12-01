@@ -1,0 +1,64 @@
+h1 {
+  margin-top: 0;
+}
+
+.hint {
+  color: #6b7280;
+}
+
+.error {
+  color: #b42318;
+}
+
+section {
+  margin-top: 1.75rem;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-end;
+  margin-bottom: 1rem;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    font-size: 0.78rem;
+    color: #4b5563;
+  }
+
+  input,
+  select,
+  button {
+    padding: 0.4rem 0.55rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 0.85rem;
+    background: #fff;
+  }
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.08);
+
+  th,
+  td {
+    text-align: left;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.86rem;
+    border-bottom: 1px solid #f0f1f6;
+  }
+
+  th {
+    background: #f9fafb;
+    color: #6b7280;
+  }
+}

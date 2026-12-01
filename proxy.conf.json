@@ -8,5 +8,15 @@
     "target": "http://localhost:8082",
     "secure": false,
     "changeOrigin": true
+  },
+  "/api/report": {
+    "target": "http://localhost:8084",
+    "secure": false,
+    "changeOrigin": true
+  },
+  "/api/audit": {
+    "target": "http://localhost:8087",
+    "secure": false,
+    "changeOrigin": true
   }
 }
