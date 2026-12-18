@@ -23,14 +23,23 @@
     color: #4b5563;
     gap: 0.25rem;
 
-    input {
+    input,
+    select {
       padding: 0.45rem 0.6rem;
       border: 1px solid #d1d5db;
       border-radius: 6px;
       font-size: 0.9rem;
       width: 140px;
     }
+
+    select {
+      width: 280px;
+    }
   }
+}
+
+.catalog-error {
+  color: #b91c1c;
 }
 
 button {
