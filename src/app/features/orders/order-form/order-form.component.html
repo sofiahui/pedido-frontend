@@ -1,12 +1,21 @@
 <form [formGroup]="form" (ngSubmit)="submit()" class="order-form">
   <h3>Nuevo pedido</h3>
 
+  @if (catalogError()) {
+    <p class="catalog-error">No se pudo cargar el catálogo de productos.</p>
+  }
+
   <div formArrayName="items" class="items">
     @for (item of items.controls; track item; let i = $index) {
       <div [formGroupName]="i" class="item-row">
         <label>
-          Producto (ID)
-          <input type="number" formControlName="productId" min="1" />
+          Producto
+          <select formControlName="productId">
+            <option [ngValue]="null">Elige un producto…</option>
+            @for (product of products(); track product.id) {
+              <option [ngValue]="product.id">{{ product.name }} — ${{ product.price }} (stock {{ product.stock }})</option>
+            }
+          </select>
         </label>
         <label>
           Cantidad
