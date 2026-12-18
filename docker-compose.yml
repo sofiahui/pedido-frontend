@@ -1,0 +1,11 @@
+# Frontend de Pedidos360:  docker compose up -d --build
+#
+# El login de Microsoft solo funciona en https:// (o en http://localhost), por eso en la nube
+# se publica a través del API Gateway.
+name: pedidos360-frontend
+
+services:
+  frontend:
+    build: .
+    restart: unless-stopped
+    ports: ["80:80"]
