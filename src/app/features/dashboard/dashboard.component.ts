@@ -25,8 +25,14 @@ export class DashboardComponent implements OnInit {
 
   readonly activeOrders = computed(() => this.orders().filter((o) => ACTIVE_STATUSES.has(o.status)));
   readonly pendingOrders = computed(() => this.orders().filter((o) => o.status === 'CREADO'));
-  readonly totalSales = computed(() => this.orders().reduce((sum, o) => sum + o.total, 0));
-  readonly recentOrders = computed(() => [...this.orders()].slice(0, 5));
+  // Un pedido cancelado no es una venta.
+  readonly totalSales = computed(() =>
+    this.orders()
+      .filter((o) => o.status !== 'CANCELADO')
+      .reduce((sum, o) => sum + o.total, 0),
+  );
+  // La API entrega del más antiguo al más nuevo: se ordena para mostrar los últimos primero.
+  readonly recentOrders = computed(() => [...this.orders()].sort((a, b) => b.id - a.id).slice(0, 5));
 
   ngOnInit(): void {
     this.ordersService.list().subscribe({
